@@ -1,0 +1,122 @@
+In this text file I am putting all the shit I tried making when trying to make a Sonic game
+that increases his tapping speed as I tap the screen
+
+this.taps = 0
+        this.timer = 0
+
+        this.firstClick = 0
+        this.lastClick = 0
+        this.deltaClick = 0
+
+        this.firstTimeClick = true
+
+        this.CPS = 0
+
+        const countTaps = () => {
+            this.taps++
+            console.log(this.taps) 
+        }
+
+        this.input.on('pointerdown', countTaps)
+
+
+ // This timer will check every time five seconds has passed in the code
+        this.timer += delta
+
+        while (this.timer > 5000){
+            console.log("5 Seconds have Passed")
+            if (this.taps > 0){
+                this.CPS = this.taps / 5
+                console.log("This is your CPS: " + this.CPS)
+                this.taps = 0
+            }
+            else {
+                console.log('CPS before Reset: ' + this.CPS)
+                this.CPS = 0
+            }
+            this.timer -= 5000
+        }
+        // So we actually needed this to have the background look like it's moving
+        // We need to move the X position of the tile map top the right by a small amount every frame
+        // Because we used this.add.tileSprite() we can advance the .tilePositionX of our object and it should look good
+        
+
+        // if (this.player.anims.currentAnim.key !== 'idle' && !this.input.activePointer.isDown){
+        //     this.time.delayedCall(1000, () => {
+        //         this.player.anims.play('idle')
+        //     })
+        // }
+
+        // Psuedo Code
+        // if (timer = certain amount of time && !this.input.activePointer.isDown){
+        //      this.player.anims.play('idle')
+        // }
+
+
+        // This right here should create deltaClick if I clicked for the first time it will store the time I clicked and
+        // change it so it now knows I have clicked for the first time in my code
+        // This is not used to calculate the deltaClick
+        if (this.input.activePointer.isDown){
+            //this.player.anims.play('fastRun', true)
+
+            // As soon as I click I want to read the time that I clicked and compare it to the last time I clicked the screen
+            if (this.firstTimeClick === false){
+                this.firstClick = this.lastClick
+                this.lastClick = time
+                this.deltaClick = this.lastClick - this.firstClick
+            }
+            else {
+                this.lastClick = time
+                this.firstTimeClick = false
+            }
+
+        }
+
+        if (this.firstTimeClick === true){
+            this.player.anims.play('idle', true)
+        }
+
+        // Delta signifies the time between clicks
+        // If it's a large delta we took a hella long time to click and slow animation plays
+        // It it's teeny tiny we are clicking fast as hell
+
+        // If we clicked for a little bit and then we stop, the character should slowly speed down
+        // but our delta won't change until we click again
+        
+        // Diff answers to this problem
+
+        // 1.
+
+        // We have a loop that saves the delta at the end of the loop and checks it again once we come back into update
+        // if that old delta is the same as this.deltaClick we haven't touched the screen for shit
+        // We start incrementing the speed down
+        // Until we hit a certain speed after deincrementing and then we play the idle animation
+
+        // 
+
+        // if (this.lastClick !== 0){
+        //     if (this.firstClick === 0){
+        //         // this is our first click ever so we play the slow animation
+        //     }
+        //     else if (this.deltaClick > 0){
+
+        //     }
+        // }
+
+        // if (this.deltaClick < 1){
+        //     // slow down the animation
+        // }
+
+
+        // if (!this.input.activePointer.isDown && this.taps > 0){
+        //     this.time.delayedCall(2000, () =>{
+        //         this.taps--
+        //     })
+        // }
+
+        // if (this.taps > 0 && this.taps < 15){
+        //     this.player.anims.play('slowRun')
+        // }
+        // else if (this.taps >= 15 && this.taps < 30){
+        //     this.player.anims.play('fastRun')
+        // }
